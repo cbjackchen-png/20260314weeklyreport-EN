@@ -740,33 +740,6 @@
         </div>
       </div>
     </div>
-    <div class="cover-stats">
-      <div class="stat-item">
-        <div class="stat-label">S&P 500</div>
-        <div class="stat-value neg">6,632</div>
-        <div class="stat-change">WoW −1.60% | YTD −3.12%</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label">Brent Crude</div>
-        <div class="stat-value pos">$103.14</div>
-        <div class="stat-change">WoW +11.27% | YTD +69.50%</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label">US 10Y Yield</div>
-        <div class="stat-value">4.28%</div>
-        <div class="stat-change">WoW +15.2 bps | YTD +12.2 bps</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label">DXY</div>
-        <div class="stat-value pos">100.50</div>
-        <div class="stat-change">WoW +1.52% | YTD +2.25%</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label">BofA B&B Indicator</div>
-        <div class="stat-value neg">8.7</div>
-        <div class="stat-change">Down from 9.2 — Sell Zone</div>
-      </div>
-    </div>
   </div>
 </div>
 
