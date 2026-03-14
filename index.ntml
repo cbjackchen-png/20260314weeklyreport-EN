@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Financial Markets Weekly | March 9–13, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --navy: #0d1b3e;
+    --blue: #1a3a6b;
+    --accent: #1a5cbf;
+    --red: #b01c2e;
+    --green: #0a5c3a;
+    --rule: #c8cdd6;
+    --rule-dark: #3a4255;
+    --bg: #ffffff;
+    --bg-alt: #f5f6f8;
+    --bg-dark: #0d1520;
+    --muted: #5a6070;
+    --label: #8892a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  /* ─── COVER HEADER ─── */
+  .cover {
+    background: var(--bg-dark);
+    color: #fff;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.025) 39px,
+      rgba(255,255,255,0.025) 40px
+    );
+    pointer-events: none;
+  }
+  .cover-inner {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 48px 40px 44px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .pub-brand {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .pub-brand strong {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .pub-meta {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.06em;
+  }
+  .pub-meta .date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .cover-headline {
+    margin-bottom: 14px;
+  }
+  .cover-series {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6a9fe0;
+    margin-bottom: 10px;
+  }
+  .cover-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #fff;
+    max-width: 680px;
+    letter-spacing: -0.01em;
+  }
+  .cover-title em {
+    font-style: italic;
+    color: #8db8f0;
+  }
+  .cover-subtitle {
+    margin-top: 14px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    max-width: 600px;
+    font-weight: 300;
+  }
+  .cover-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 24px;
+  }
+  .stat-item {
+    padding-right: 20px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 5px;
+  }
+  .stat-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: #fff;
+  }
+  .stat-value.neg { color: #f08090; }
+  .stat-value.pos { color: #7dd4a8; }
+  .stat-change {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 2px;
+  }
+
+  /* ─── NAV ─── */
+  .toc-bar {
+    background: var(--bg-dark);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .toc-inner {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-inner::-webkit-scrollbar { display: none; }
+  .toc-link {
+    display: block;
+    padding: 11px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .toc-link:hover {
+    color: rgba(255,255,255,0.85);
+    border-bottom-color: #6a9fe0;
+  }
+
+  /* ─── BODY LAYOUT ─── */
+  .body-wrap {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ─── SECTION ─── */
+  .section {
+    margin-top: 56px;
+    scroll-margin-top: 52px;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--label);
+    letter-spacing: 0.08em;
+  }
+  .section-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .section-title .icon {
+    font-size: 14px;
+    margin-right: 6px;
+    opacity: 0.6;
+  }
+
+  /* ─── HEATMAP KEYWORDS ─── */
+  .heatmap-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .heatmap-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .heatmap-label {
+    width: 240px;
+    flex-shrink: 0;
+    font-size: 11.5px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .heatmap-bar-wrap {
+    flex: 1;
+    background: #e8eaee;
+    height: 22px;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .heatmap-bar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #fff;
+    border-radius: 2px;
+    justify-content: flex-end;
+  }
+  .h1 { background: #6b1c2e; }
+  .h2 { background: #8b2a3a; }
+  .h3 { background: #a33a2a; }
+  .h4 { background: #1a3a6b; }
+  .h5 { background: #1a5cbf; }
+  .h6 { background: #2a7a5c; }
+  .h7 { background: #2a6a3a; }
+
+  /* ─── TWO COLUMN ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+
+  /* ─── SUBSECTION HEADER ─── */
+  .sub-header {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--label);
+    margin-bottom: 10px;
+    margin-top: 24px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sub-header:first-child { margin-top: 0; }
+
+  /* ─── TABLES ─── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .data-table thead th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--label);
+    padding: 7px 10px;
+    text-align: right;
+    border-bottom: 1px solid var(--rule-dark);
+    background: #f0f2f5;
+    white-space: nowrap;
+  }
+  .data-table thead th:first-child {
+    text-align: left;
+  }
+  .data-table tbody td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--rule);
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .data-table tbody td:first-child {
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr.total-row td {
+    background: #f0f2f5;
+    font-weight: 600;
+    border-top: 1px solid var(--rule-dark);
+  }
+  .up { color: var(--red); }
+  .dn { color: var(--green); }
+  .up-bold { color: var(--red); font-weight: 600; }
+  .dn-bold { color: var(--green); font-weight: 600; }
+  .neutral { color: var(--muted); }
+
+  /* ─── INLINE HIGHLIGHT BOX ─── */
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    background: #f0f4fb;
+    margin-top: 20px;
+    margin-bottom: 4px;
+  }
+  .callout.red-accent { border-left-color: var(--red); background: #fdf0f2; }
+  .callout.dark-accent {
+    border-left-color: var(--navy);
+    background: var(--bg-dark);
+    color: rgba(255,255,255,0.88);
+  }
+  .callout-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .callout.red-accent .callout-title { color: var(--red); }
+  .callout.dark-accent .callout-title { color: #8db8f0; }
+  .callout-body {
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .callout-body strong { font-weight: 600; }
+
+  /* ─── ANALYST INSIGHT BOX ─── */
+  .insight-box {
+    background: #f8f6ee;
+    border: 1px solid #ddd8c0;
+    border-top: 3px solid #8b6e0a;
+    padding: 20px 22px;
+    margin-top: 22px;
+  }
+  .insight-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .insight-point {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e0d8b8;
+  }
+  .insight-point:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .insight-point-title {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--navy);
+    margin-bottom: 5px;
+  }
+  .insight-point p {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #3a3a40;
+  }
+
+  /* ─── MARKET OVERVIEW BOX ─── */
+  .overview-box {
+    background: var(--bg-alt);
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+    margin-top: 24px;
+  }
+  .overview-box h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .overview-box p {
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: #2a2a35;
+    margin-bottom: 11px;
+  }
+  .overview-box p:last-child { margin-bottom: 0; }
+  .overview-box p strong { font-weight: 600; color: var(--navy); }
+
+  /* ─── INDUSTRY CARD ─── */
+  .industry-card {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .industry-card:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .company-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .company-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .company-ticker {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--label);
+    margin-left: 8px;
+  }
+  .outlook-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border: 1px solid;
+  }
+  .outlook-pos { color: var(--green); border-color: var(--green); background: #e8f5ee; }
+  .outlook-neg { color: var(--red); border-color: var(--red); background: #fdf0f2; }
+  .outlook-neu { color: var(--muted); border-color: var(--rule-dark); background: #f4f5f7; }
+  .company-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .company-table tr { border-bottom: 1px solid var(--rule); }
+  .company-table tr:last-child { border-bottom: none; }
+  .company-table td {
+    padding: 9px 12px;
+    vertical-align: top;
+  }
+  .company-table td:first-child {
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    width: 140px;
+    white-space: nowrap;
+  }
+  .company-table a { color: var(--accent); text-decoration: none; }
+  .company-table a:hover { text-decoration: underline; }
+
+  /* ─── ASSET PERFORMANCE GRID ─── */
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .asset-cell {
+    border: 1px solid var(--rule);
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+  }
+  .asset-cell .a-name {
+    font-size: 10px;
+    color: var(--label);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .asset-cell .a-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* ─── CALENDAR TABLE ─── */
+  .calendar-row { border-bottom: 1px solid var(--rule); }
+  .calendar-row:last-child { border-bottom: none; }
+  .cal-day {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 9px 12px 9px 0;
+    white-space: nowrap;
+    vertical-align: top;
+    width: 100px;
+  }
+  .cal-content {
+    padding: 9px 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink);
+    vertical-align: top;
+  }
+  .cal-content strong { font-weight: 600; color: var(--navy); }
+
+  /* ─── ALERT BANNER ─── */
+  .alert-banner {
+    background: var(--navy);
+    color: rgba(255,255,255,0.9);
+    padding: 12px 18px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .alert-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8db8f0;
+    white-space: nowrap;
+  }
+  .alert-text { font-size: 12.5px; }
+  .alert-text strong { font-weight: 600; }
+
+  /* ─── BULL-BEAR GAUGE ─── */
+  .gauge-wrap {
+    text-align: center;
+    padding: 24px 0 18px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 22px;
+  }
+  .gauge-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--label);
+    margin-bottom: 6px;
+  }
+  .gauge-number {
+    font-family: 'EB Garamond', serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--red);
+    line-height: 1;
+  }
+  .gauge-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .gauge-bar {
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to right, #0a5c3a, #daa500, #b01c2e);
+    border-radius: 1px;
+    margin: 12px auto;
+    max-width: 420px;
+    position: relative;
+  }
+  .gauge-tick {
+    position: absolute;
+    top: -3px;
+    width: 3px;
+    height: 14px;
+    background: var(--ink);
+    transform: translateX(-50%);
+  }
+  .gauge-range {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--label);
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* ─── FOOTER ─── */
+  .report-footer {
+    max-width: 940px;
+    margin: 48px auto 0;
+    padding: 20px 40px;
+    border-top: 1px solid var(--rule);
+    font-size: 10px;
+    color: var(--label);
+    font-family: 'DM Mono', monospace;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ─── DOWNLOAD BUTTON ─── */
+  #dlBtn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    z-index: 200;
+    transition: background 0.2s;
+  }
+  #dlBtn:hover { background: var(--accent); }
+
+  /* ─── DIVIDER ─── */
+  .rule-section {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 24px 0;
+  }
+
+  /* ─── DAILY EVENT ─── */
+  .daily-entry {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .daily-entry:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .day-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    background: var(--navy);
+    color: #fff;
+    padding: 2px 7px;
+    margin-bottom: 6px;
+  }
+  .day-theme {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .day-body {
+    font-size: 12px;
+    line-height: 1.65;
+    color: #3a3a40;
+  }
+
+  /* ─── SECTOR TABLE COLORS ─── */
+  .sec-up { color: var(--red); font-weight: 600; }
+  .sec-dn { color: var(--green); font-weight: 600; }
+
+  @media (max-width: 680px) {
+    .cover-inner, .body-wrap { padding: 28px 20px; }
+    .cover-stats { grid-template-columns: repeat(3, 1fr); }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .asset-grid { grid-template-columns: repeat(2, 1fr); }
+    .cover-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<button id="dlBtn" onclick="downloadReport()">↓ Download Report</button>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="pub-brand">
+        <strong>TCB Insight</strong>
+        Global Financial Markets Research
+      </div>
+      <div class="pub-meta">
+        <span class="date">March 13, 2026</span>
+        Weekly Market Briefing<br>
+        Issue No. 2026–11
+      </div>
+    </div>
+    <div class="cover-headline">
+      <div class="cover-series">Global Financial Markets Weekly</div>
+      <h1 class="cover-title" style="font-family:'DM Sans',sans-serif;font-size:30px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;font-style:normal">Oil Above $100 Deepens Stagflation Anxieties; Private Credit Stress Surfaces</h1>
+      <p class="cover-subtitle">Markets faced compounding headwinds this week as Brent crude breached the $100 threshold for the first time since August 2022, the Fed's easing path narrowed further, and cracks appeared in the $1.7tn private credit complex.</p>
+      <div style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;gap:20px">
+        <div>
+          <div style="font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;color:#fff;letter-spacing:0.01em">Jack Chen, CSIA</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.45);margin-top:2px">+886-972-156-312 &nbsp;·&nbsp; Jack.CHEN@tcb-am.com.tw</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.35);margin-top:1px;letter-spacing:0.02em">Taiwan Cooperative Securities Investment Trust Co., Ltd.</div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-stats">
+      <div class="stat-item">
+        <div class="stat-label">S&P 500</div>
+        <div class="stat-value neg">6,632</div>
+        <div class="stat-change">WoW −1.60% | YTD −3.12%</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Brent Crude</div>
+        <div class="stat-value pos">$103.14</div>
+        <div class="stat-change">WoW +11.27% | YTD +69.50%</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">US 10Y Yield</div>
+        <div class="stat-value">4.28%</div>
+        <div class="stat-change">WoW +15.2 bps | YTD +12.2 bps</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">DXY</div>
+        <div class="stat-value pos">100.50</div>
+        <div class="stat-change">WoW +1.52% | YTD +2.25%</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">BofA B&B Indicator</div>
+        <div class="stat-value neg">8.7</div>
+        <div class="stat-change">Down from 9.2 — Sell Zone</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ NAV ══════════ -->
+<div class="toc-bar">
+  <div class="toc-inner">
+    <a href="#pulse" class="toc-link">Market Pulse</a>
+    <a href="#equities" class="toc-link">US Equities</a>
+    <a href="#sectors" class="toc-link">Sector Rotation</a>
+    <a href="#bonds" class="toc-link">Fixed Income</a>
+    <a href="#flows" class="toc-link">Fund Flows</a>
+    <a href="#commodities" class="toc-link">Commodities</a>
+    <a href="#asia" class="toc-link">Asia / Taiwan</a>
+    <a href="#fx" class="toc-link">FX</a>
+    <a href="#outlook" class="toc-link">Industry Outlook</a>
+    <a href="#forward" class="toc-link">Week Ahead</a>
+    <a href="#calendar" class="toc-link">Calendar</a>
+  </div>
+</div>
+
+<!-- ══════════ BODY ══════════ -->
+<div class="body-wrap">
+
+  <!-- §1 MARKET PULSE -->
+  <section class="section" id="pulse">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Market Pulse</h2>
+    </div>
+
+    <div class="two-col">
+      <!-- Heatmap -->
+      <div>
+        <div class="sub-header">News Keyword Heat Index — Week of Mar 9–13</div>
+        <div class="heatmap-grid">
+          <div class="heatmap-row">
+            <span class="heatmap-label">Oil Above $100 / Stagflation Risk</span>
+            <div class="heatmap-bar-wrap"><div class="heatmap-bar h1" style="width:100%">100%</div></div>
+          </div>
+          <div class="heatmap-row">
+            <span class="heatmap-label">Iran's New Supreme Leader Vows Blockade</span>
+            <div class="heatmap-bar-wrap"><div class="heatmap-bar h2" style="width:93%">93%</div></div>
+          </div>
+          <div class="heatmap-row">
+            <span class="heatmap-label">IEA Record 400M Barrel SPR Release</span>
+            <div class="heatmap-bar-wrap"><div class="heatmap-bar h3" style="width:88%">88%</div></div>
+          </div>
+          <div class="heatmap-row">
+            <span class="heatmap-label">Private Credit Redemption Pressure</span>
+            <div class="heatmap-bar-wrap"><div class="heatmap-bar h4" style="width:82%">82%</div></div>
+          </div>
+          <div class="heatmap-row">
+            <span class="heatmap-label">Fed Rate Cut Expectations Collapse</span>
+            <div class="heatmap-bar-wrap"><div class="heatmap-bar h5" style="width:76%">76%</div></div>
+          </div>
+          <div class="heatmap-row">
+            <span class="heatmap-label">Oracle Earnings Beat — AI Demand Intact</span>
+            <div class="heatmap-bar-wrap"><div class="heatmap-bar h6" style="width:70%">70%</div></div>
+          </div>
+          <div class="heatmap-row">
+            <span class="heatmap-label">Q4 GDP Sharply Revised Down to 0.7%</span>
+            <div class="heatmap-bar-wrap"><div class="heatmap-bar h7" style="width:65%">65%</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Events -->
+      <div>
+        <div class="sub-header">Daily Event Log — Mar 9–13</div>
+        <div class="daily-entry">
+          <div class="day-tag">MON 3/9</div>
+          <div class="day-theme">V-Shape Reversal: Oil Spikes to $119, then Collapses</div>
+          <div class="day-body">Brent crude intraday spike to $119.50; Trump signals conflict "nearly complete"; S&P 500 swings from −1.5% to +0.83%. Asia markets unable to benefit — KOSPI −6%, Nikkei −5.2%.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">TUE 3/10</div>
+          <div class="day-theme">Low-Volatility Consolidation; Iran Resumes Strikes</div>
+          <div class="day-body">IRGC denies ceasefire; US equities drift lower. BioNTech founders resign; shares collapse 18%. Existing home sales beat at 4.09M vs. 3.88M est.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">WED 3/11</div>
+          <div class="day-theme">CPI Marginally Beats; Oracle Surges 9.2%</div>
+          <div class="day-body">Feb CPI +2.4% YoY vs. 2.5% est. IEA announces historic 400M barrel SPR release. Oracle Q3 revenue +21.7% YoY; FY27 guidance raised. 10Y yield rises to 4.22%.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">THU 3/12</div>
+          <div class="day-theme">Oil Breaks $100; Markets Slide Sharply</div>
+          <div class="day-body">Iran's new leader formally declares Strait of Hormuz closure; Brent breaches $100. S&P 500 −1.52%, Dow −739pts; private credit redemption fears intensify; MS −4.1%.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">FRI 3/13</div>
+          <div class="day-theme">S&P 500 Posts Third Consecutive Weekly Loss</div>
+          <div class="day-body">Q4 GDP revised to +0.7% (initial: +1.4%). Trump pledges "very severe" strikes on Iran next week. Brent closes at $103.14; rate cut bets continue to evaporate.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="overview-box">
+      <h3>📋 Weekly Market Overview</h3>
+      <p><strong>War-driven oil shock and stagflation risk now central to all market narratives.</strong> The escalation in Middle East hostilities — including US airstrikes on Iran's Kharg Island and Iran's new Supreme Leader formally declaring a Hormuz blockade — drove Brent crude to $103.14, its first close above $100 since August 2022. The IEA's unprecedented 400 million barrel coordinated SPR release, while historically large, was widely viewed as a short-term patch unable to address a structurally disrupted supply chain. IEA estimates ~8 mb/d of global supply disruption for the month, bringing the word "stagflation" into every major bank research note.</p>
+      <p><strong>Economic data confirmed deteriorating fundamentals alongside sticky inflation.</strong> January core PCE rose to 3.1% — a near two-year high — while Q4 GDP was cut to +0.7% from the prior +1.4% estimate. Fed funds futures now price zero certainty of a cut in September 2026, a dramatic reversal from near-100% probability at the start of the year. The Magnificent Seven have collectively surrendered all YTD gains and entered a technical correction (>10% off highs).</p>
+      <p><strong>Private credit stress adds a systemic risk dimension.</strong> Morgan Stanley restricted redemptions on its North Haven Private Income Fund to a 5% quarterly cap against 11%+ redemption requests. Deutsche Bank disclosed €26 billion in private credit exposure. The KBW Bank Index (BKX) broke below 150, a critical threshold that BofA strategists associate with tightening credit conditions. The combination of rising oil, weakening jobs, and now private credit stress closely mirrors the 2007–08 analog that BofA's Flow Show report explicitly flagged.</p>
+      <p><strong>Week Ahead:</strong> All eyes on the FOMC rate decision (Thursday), Nvidia GTC conference (Mon–Thu), and Micron earnings (Wednesday after-close). The Fed's language — particularly whether Powell acknowledges stagflation risks — will be the dominant medium-term catalyst for equity and bond markets.</p>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §2 US EQUITIES -->
+  <section class="section" id="equities">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">US Equity Health Check</h2>
+    </div>
+
+    <div class="sub-header">Major US Index Performance — As of March 13, 2026</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Index</th>
+          <th>Last Close</th>
+          <th>Daily Chg</th>
+          <th>WoW (3/6–3/13)</th>
+          <th>MoM (2/12–3/13)</th>
+          <th>QoQ (12/12–3/13)</th>
+          <th>YTD (12/31–3/13)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Dow Jones Industrial Avg</td><td>46,558.47</td><td class="dn">−0.26%</td><td class="dn">−1.99%</td><td class="dn">−5.85%</td><td class="dn">−3.92%</td><td class="dn">−3.13%</td></tr>
+        <tr><td>S&P 500</td><td>6,632.19</td><td class="dn">−0.61%</td><td class="dn">−1.60%</td><td class="dn">−2.94%</td><td class="dn">−2.86%</td><td class="dn">−3.12%</td></tr>
+        <tr><td>Nasdaq Composite</td><td>22,105.36</td><td class="dn">−0.93%</td><td class="dn">−1.26%</td><td class="dn">−2.18%</td><td class="dn">−4.70%</td><td class="dn">−4.89%</td></tr>
+        <tr><td>Philadelphia Semiconductor (SOX)</td><td>7,646.64</td><td class="up">+0.05%</td><td class="up">+1.76%</td><td class="dn">−5.42%</td><td class="up">+8.72%</td><td class="up">+7.96%</td></tr>
+        <tr><td>Russell 2000</td><td>2,480.05</td><td class="dn">−0.36%</td><td class="dn">−1.79%</td><td class="dn">−5.19%</td><td class="dn">−2.80%</td><td class="dn">−0.07%</td></tr>
+        <tr><td>Euro Stoxx 600</td><td>595.85</td><td class="dn">−0.50%</td><td class="dn">−0.47%</td><td class="dn">−3.67%</td><td class="up">+3.05%</td><td class="up">+0.52%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Analyst Insight: Three Compression Forces, One Relative Bright Spot</div>
+      <div class="insight-point">
+        <div class="insight-point-title">Causal Chain</div>
+        <p>Brent oil above $100 entrench higher-for-longer inflation expectations → Fed rate cut probabilities for September 2026 now zero → rising risk-free rates compress equity multiples → S&P 500 posts a third straight weekly loss, setting a YTD low. The notable outlier: the SOX semiconductor index gained +1.76% this week, buoyed by Oracle's blowout AI infrastructure results — confirming hardware/compute capex demand while software multiples remain compressed.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Risk Dialectic</div>
+        <p>Q4 GDP revision to 0.7% and non-farm payrolls contraction signal genuine economic deterioration. Current market pricing prioritizes inflation risk, yet if subsequent jobs and consumption data deteriorate further, the re-pricing logic will shift from "inflation → higher rates" to "recession → earnings downgrades." A simultaneous compression of growth expectations and profit margins — the textbook stagflation squeeze — would be more destructive to equities than either driver alone. Financial sector underperformance (XLF −3.32% WoW, −10.74% YTD) may be the most reliable leading indicator to monitor.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Forward-Looking Observation</div>
+        <p>Nvidia GTC (March 16–19) is the event most capable of re-igniting semiconductor and AI-related names. Historically, GTC has produced an 80% win rate with average gains of ~6%. Should Feynman platform details and NemoClaw agent infrastructure exceed expectations, SOX could lead a broader market rebound — particularly if Fed rhetoric next Thursday is less hawkish than feared.</p>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §3 SECTOR ROTATION -->
+  <section class="section" id="sectors">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">S&P 500 Sector Rotation</h2>
+    </div>
+
+    <div class="sub-header">S&P 500 Sector ETF Performance — Week of March 6–13, 2026</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>Sector</th><th>ETF</th><th>WoW</th><th>YTD</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Energy</td><td>XLE</td><td class="up-bold">+2.00%</td><td class="up-bold">+29.05%</td></tr>
+        <tr><td>Utilities</td><td>XLU</td><td class="up-bold">+0.47%</td><td class="up-bold">+10.00%</td></tr>
+        <tr><td>Semiconductors</td><td>XSD</td><td class="up-bold">+1.72%</td><td class="up-bold">+1.80%</td></tr>
+        <tr><td>Information Technology</td><td>XLK</td><td class="dn">−0.36%</td><td class="dn">−4.98%</td></tr>
+        <tr><td>Communication Services</td><td>XLC</td><td class="dn">−2.56%</td><td class="dn">−3.25%</td></tr>
+        <tr><td>Health Care</td><td>XLV</td><td class="dn">−1.91%</td><td class="dn">−3.24%</td></tr>
+        <tr><td>Consumer Staples</td><td>XLP</td><td class="dn">−1.21%</td><td class="up">+9.09%</td></tr>
+        <tr><td>Consumer Discretionary</td><td>XLY</td><td class="dn">−3.13%</td><td class="dn">−7.16%</td></tr>
+        <tr><td>Financials</td><td>XLF</td><td class="dn">−3.32%</td><td class="dn">−10.74%</td></tr>
+        <tr><td>Industrials</td><td>XLI</td><td class="dn">−3.11%</td><td class="up">+6.14%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div style="margin-top:16px;background:#f0f2f5;padding:12px 14px;font-size:11.5px;color:var(--muted);border-left:3px solid var(--rule-dark)">
+      Heatmap reference: <a href="https://github.com/cbjackchen-png/market-update/blob/0829/images/0314.png?raw=true" target="_blank" style="color:var(--accent)">S&P 500 Heatmap — March 14 (GitHub)</a>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Analyst Insight: The Defensive Triangle and Financial System Risk</div>
+      <div class="insight-point">
+        <div class="insight-point-title">Causal Chain</div>
+        <p>Oil above $100 entrenches stagflation pricing → rate-sensitive and cyclical sectors face dual headwinds of higher discount rates and weakening demand → Financials (XLF, −3.32%), Industrials (XLI, −3.11%), and Consumer Discretionary (XLY, −3.13%) led declines. The "Defensive Triangle" — Energy (+2.00%), Utilities (+0.47%), and Semiconductors (+1.72% on Oracle AI tailwinds) — constitutes the only constructive positioning framework in the current environment.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Risk Dialectic</div>
+        <p>XLF's YTD loss of −10.74% — the worst among major sectors — is not merely a reflection of rising rates; it signals deeper concern about private credit contagion. Historically, simultaneous deterioration in bank stocks and credit markets precedes broader credit cycle inflection points. The BKX bank index breaking 150 is the single most important threshold to monitor. Should private credit stress spread to publicly traded high-yield markets (HYG already −1.77% YTD with 5-week outflows), a systemic repricing event cannot be excluded.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Forward-Looking Observation</div>
+        <p>The rotation logic is currently three-layered: (1) direct oil beneficiaries (Energy), (2) defensive yield with grid-infrastructure demand (Utilities), (3) AI capex certainty (Semiconductors/hardware). If GTC delivers — and Micron's earnings on Wednesday confirm the AI memory supercycle — semiconductor could broaden the constructive layer significantly. The critical trigger for a macro regime shift remains: any credible Hormuz ceasefire signal would unwind the entire energy-driven risk premium within days.</p>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §4 FIXED INCOME -->
+  <section class="section" id="bonds">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Fixed Income Markets</h2>
+    </div>
+
+    <div class="sub-header">US Treasury Yields & Credit — As of March 13, 2026</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>Instrument</th><th>Yield / Price</th><th>Daily Chg</th><th>WoW</th><th>MoM (2/12–3/13)</th><th>YTD</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>US 3M T-Bill (13W)</td><td>3.60%</td><td class="dn">−0.20 bps</td><td class="up">+3.30 bps</td><td class="up">+0.50 bps</td><td class="up">+7.80 bps</td></tr>
+        <tr><td>US 5Y Treasury</td><td>3.87%</td><td class="dn">−1.00 bp</td><td class="up">+15.90 bps</td><td class="up">+20.60 bps</td><td class="up">+15.20 bps</td></tr>
+        <tr><td>US 10Y Treasury</td><td>4.28%</td><td class="up">+1.20 bps</td><td class="up">+15.20 bps</td><td class="up">+18.10 bps</td><td class="up">+12.20 bps</td></tr>
+        <tr><td>US 30Y Treasury</td><td>4.91%</td><td class="up">+2.30 bps</td><td class="up">+15.30 bps</td><td class="up">+17.70 bps</td><td class="up">+6.80 bps</td></tr>
+        <tr><td>High Yield ETF (HYG)</td><td>79.20</td><td class="dn">−0.19%</td><td class="dn">−0.61%</td><td class="dn">−1.97%</td><td class="dn">−1.77%</td></tr>
+        <tr><td>EM Dollar Bond ETF (EMB)</td><td>94.38</td><td class="dn">−0.49%</td><td class="dn">−1.43%</td><td class="dn">−2.95%</td><td class="dn">−1.97%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Analyst Insight: Bear Steepening, Credit Spread Risk, and the Fed's Bind</div>
+      <div class="insight-point">
+        <div class="insight-point-title">Causal Chain</div>
+        <p>Oil's breach of $100 forces markets to re-price inflation durability → September 2026 rate cut probability now zero → the entire Treasury curve shifted higher by 15+ bps this week, with the long end leading (Bear Steepening). The 30Y yield approaching 4.91% — within 9 bps of the 5.00% level that BofA identifies as the key "fade" threshold — represents a critical watch point. February's 10Y Treasury auction also priced 0.7 bps above pre-auction levels, suggesting declining demand at current yields.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Risk Dialectic</div>
+        <p>High yield (HYG, −1.77% YTD) is posting its fifth consecutive week of outflows, with $5 billion redeemed this week alone — the largest since April 2025. Credit spreads widening simultaneously with rising base rates is doubly negative for corporate borrowers. Historical precedent shows that when HY spreads widen more than 150 bps off tights — a level not yet reached but approaching — the feedback into bank lending standards and corporate capex creates lasting economic damage that simple Fed pivots cannot quickly reverse.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Forward-Looking Observation</div>
+        <p>Next Thursday's FOMC is the primary near-term catalyst for fixed income. A hawkish hold (acknowledging inflation risk but withholding any easing guidance) would push 10Y toward 4.35–4.40%. A balanced statement acknowledging both inflation and growth risks could prompt short-covering in Treasuries. BofA's framework suggests 30Y bonds at 5.00% offer attractive risk-adjusted returns as a recession/credit-event hedge — a tactical long that diverges from the inflationary base case.</p>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §5 FUND FLOWS -->
+  <section class="section" id="flows">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Fund Flow Analysis <span style="font-size:13px;color:var(--muted);font-family:'DM Sans';font-weight:400">(BofA Global Research)</span></h2>
+    </div>
+
+    <!-- Gauge -->
+    <div class="gauge-wrap">
+      <div class="gauge-label">BofA Bull &amp; Bear Indicator</div>
+      <div class="gauge-number">8.7</div>
+      <div class="gauge-bar"><div class="gauge-tick" style="left:87%"></div></div>
+      <div class="gauge-range"><span>Extreme Bear (0.0)</span><span>Neutral (5.0)</span><span>Extreme Bull / Sell Signal (10.0)</span></div>
+      <div class="gauge-sub">Declined from 9.2 → 8.7 this week. Still in active sell zone. Tech/healthcare outflows and HY/EM bond selling drove decline.</div>
+    </div>
+
+    <div class="three-col">
+      <!-- Weekly flows -->
+      <div>
+        <div class="sub-header">Weekly Flows</div>
+        <table class="data-table">
+          <thead><tr><th>Asset Class</th><th>Flow (US$bn)</th></tr></thead>
+          <tbody>
+            <tr><td>Equities</td><td class="up">+$13.2</td></tr>
+            <tr><td>Fixed Income</td><td class="up">+$3.4</td></tr>
+            <tr><td>Cash</td><td class="up">+$0.8</td></tr>
+            <tr><td>Crypto</td><td class="dn">−$0.2</td></tr>
+            <tr><td>Gold</td><td class="dn">−$0.9</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:10px;color:var(--label);margin-top:6px">Note: Financials recorded record outflows (−$3.7bn); Korea equities record inflows (+$8.9bn).</p>
+      </div>
+      <!-- YTD flows -->
+      <div>
+        <div class="sub-header">YTD Cumulative Flows</div>
+        <table class="data-table">
+          <thead><tr><th>Asset Class</th><th>YTD (US$bn)</th></tr></thead>
+          <tbody>
+            <tr><td>Money Market</td><td class="up">+$266.9</td></tr>
+            <tr><td>Equity ETFs</td><td class="up">+$271.4</td></tr>
+            <tr><td>IG Bonds (46 consec. weeks)</td><td class="up">Ongoing</td></tr>
+            <tr><td>HY / Bank Loans</td><td class="dn">Consecutive outflows</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:10px;color:var(--label);margin-top:6px">Note: Active equity funds outflows −$77.8bn YTD; Japan YTD inflows +$18.8bn.</p>
+      </div>
+      <!-- BofA Indicators -->
+      <div>
+        <div class="sub-header">BofA Proprietary Indicators</div>
+        <table class="data-table">
+          <thead><tr><th>Indicator</th><th>Reading</th></tr></thead>
+          <tbody>
+            <tr><td>Bull &amp; Bear Indicator</td><td class="up">8.7 — Sell</td></tr>
+            <tr><td>FMS Cash Level</td><td class="up">3.4% — Sell</td></tr>
+            <tr><td>Global Breadth Rule</td><td class="neutral">6.8% — Neutral</td></tr>
+            <tr><td>Global Flow Trading Rule</td><td class="neutral">−0.1% — Neutral</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:10px;color:var(--label);margin-top:6px">Note: Indicator off peak but positioning not yet "bear panic" level — no contrarian entry signal yet.</p>
+      </div>
+    </div>
+
+    <hr class="rule-section">
+
+    <div class="two-col" style="margin-top:16px">
+      <!-- Private client -->
+      <div>
+        <div class="sub-header">BofA Private Client Allocation (AUM: $4.3 trillion)</div>
+        <table class="data-table">
+          <thead><tr><th>Asset Class</th><th>Allocation</th><th>Context</th></tr></thead>
+          <tbody>
+            <tr><td>Equities</td><td>64.0%</td><td class="neutral" style="font-size:10px">Lowest since Jun '25</td></tr>
+            <tr><td>Fixed Income</td><td>18.1%</td><td class="neutral" style="font-size:10px">Highest since Aug '25</td></tr>
+            <tr><td>Cash</td><td>10.6%</td><td class="neutral" style="font-size:10px">Slight increase</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:10px;color:var(--label);margin-top:6px">Over 4 weeks: Bought Japan, EM debt, munis; Sold bank loans, MLPs, consumer staples.</p>
+      </div>
+      <!-- YTD performance -->
+      <div>
+        <div class="sub-header">YTD Asset Class Return Scorecard</div>
+        <div class="asset-grid">
+          <div class="asset-cell"><div class="a-name">Crude Oil</div><div class="a-val up">+69.2%</div></div>
+          <div class="asset-cell"><div class="a-name">Commodities</div><div class="a-val up">+40.8%</div></div>
+          <div class="asset-cell"><div class="a-name">Gold</div><div class="a-val up">+17.4%</div></div>
+          <div class="asset-cell"><div class="a-name">Intl Equities</div><div class="a-val up">+3.0%</div></div>
+          <div class="asset-cell"><div class="a-name">US Dollar</div><div class="a-val up">+1.4%</div></div>
+          <div class="asset-cell"><div class="a-name">Cash</div><div class="a-val up">+0.7%</div></div>
+          <div class="asset-cell"><div class="a-name">HY Bonds</div><div class="a-val dn">−0.4%</div></div>
+          <div class="asset-cell"><div class="a-name">Govt Bonds</div><div class="a-val dn">−0.8%</div></div>
+          <div class="asset-cell"><div class="a-name">S&P 500</div><div class="a-val dn">−2.5%</div></div>
+          <div class="asset-cell"><div class="a-name">Bitcoin</div><div class="a-val dn">−20.0%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Analyst Insight: 2007–08 Analog, Record Financial Outflows, and the BofA Allocation Framework</div>
+      <div class="insight-point">
+        <div class="insight-point-title">The 2007–08 Historical Analog</div>
+        <p>BofA's "Flow Show" report (March 12) explicitly draws the parallel to July 2007–July 2008, when oil surged from $70 to $140 per barrel, the ECB raised rates the day oil peaked (now estimated 75% probability for the ECB before June 2026), and Lehman filed 74 days later. The report notes that June 2026 Fed rate cut probability has collapsed from 100% to 25%. Under this analog, the most vulnerable assets are EM equities, Korean/Japanese stocks, banks, industrials, and semiconductors. The current correction mirrors this path with uncomfortable precision.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Record Financials Outflows and Private Credit Risk</div>
+        <p>This week's $3.7bn record outflow from the financial sector, combined with $5.0bn in HY outflows (largest since April 2025) and $2.4bn in bank loan outflows, paints a coherent risk-off picture. Morgan Stanley's redemption gate on its private credit fund and JPMorgan's quiet downgrade of certain loan book valuations suggest the "private credit → public markets" contagion path is becoming live. Monitoring KBW Bank Index relative performance vs. S&P 500 is now the highest-priority macro signal.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">BofA's Post-Ceasefire Trade Framework</div>
+        <p>BofA's preferred "ceasefire buys" remain: (1) 30Y US Treasuries at 5% as recession/credit-event hedge; (2) Chinese equities — deflation expectations are ending with rising inflation and fiscal expansion (4% of GDP deficit target for 25/26), suggesting equities will outperform bonds; (3) consumer discretionary (lower-income cohort) and small caps, as post-war living cost policies disproportionately benefit these segments. In conflict-continuation scenarios: commodities over financial assets, bonds over equities, IG/govts over HY, EM equities over US stocks, energy over banks/tech.</p>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §6 COMMODITIES -->
+  <section class="section" id="commodities">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">Energy &amp; Commodities</h2>
+    </div>
+
+    <div class="sub-header">Commodity Price Performance — As of March 13, 2026</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>Commodity</th><th>Last Price</th><th>Daily Chg</th><th>WoW (3/6–3/13)</th><th>MoM (2/12–3/13)</th><th>YTD</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>WTI Crude Oil ($/bbl)</td><td>$98.71</td><td class="up">+3.11%</td><td class="up">+8.59%</td><td class="up">+57.08%</td><td class="up">+71.91%</td></tr>
+        <tr><td>Brent Crude Oil ($/bbl)</td><td>$103.14</td><td class="up">+2.67%</td><td class="up">+11.27%</td><td class="up">+52.75%</td><td class="up">+69.50%</td></tr>
+        <tr><td>Gold ($/oz)</td><td>$5,023.10</td><td class="dn">−1.81%</td><td class="dn">−2.39%</td><td class="up">+2.02%</td><td class="up">+16.12%</td></tr>
+        <tr><td>Silver ($/oz)</td><td>$80.64</td><td class="dn">−4.75%</td><td class="dn">−3.78%</td><td class="up">+6.75%</td><td class="up">+14.99%</td></tr>
+        <tr><td>Base Metals ETF (DBB)</td><td>$23.80</td><td class="dn">−3.02%</td><td class="dn">−2.10%</td><td class="up">+0.89%</td><td class="up">+3.75%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Analyst Insight: $100 Oil, Failed SPR Rescue, and the Gold Paradox</div>
+      <div class="insight-point">
+        <div class="insight-point-title">Causal Chain</div>
+        <p>Hormuz Strait effective closure → IEA estimates ~8 mb/d global supply disruption for March → the coordinated 400M barrel SPR release (history's largest) is viewed as a 50-day buffer, not a structural solution → Brent closes at $103.14, its first close above $100 since August 2022. WTI YTD gain of +71.91% is the single most inflationary signal in global markets. Trump's pledge of "very severe strikes" next week suggests geopolitical risk premium will not abate imminently.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Risk Dialectic — The Gold Paradox</div>
+        <p>Gold declining −2.39% this week despite soaring oil and escalating geopolitical tensions appears contradictory. The mechanism: rising real interest rates (10Y yield +15.2 bps) increase the opportunity cost of holding non-yielding assets. The stronger dollar (DXY +1.52%) simultaneously raises the USD-denominated cost of gold for non-US buyers. This week's gold weakness therefore reflects the "real rate dominance" thesis overwhelming safe-haven demand — a dynamic that should reverse sharply if recession risks grow to the point where rate cut expectations re-emerge. Silver's larger decline (−4.75%) additionally reflects weakening industrial demand expectations as global growth forecasts deteriorate.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Forward-Looking Observation</div>
+        <p>BofA's tactical framework flags oil >$100 as a "fade" signal (overshooting risk premium). The three scenarios to monitor: (1) If conflict extends with Hormuz closed 6+ weeks → $150 scenario becomes non-trivial per analyst estimates; (2) If Trump's "severe strikes" catalyze ceasefire talks → geopolitical premium unwinds rapidly with oil falling below $90; (3) If SPR releases + non-OPEC production (US shale, Canada, Brazil) partially fill the gap → oil stabilizes $90–100 range. Scenario (2) would be the most significant positive catalyst for global risk assets in 2026.</p>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §7 ASIA / TAIWAN -->
+  <section class="section" id="asia">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Asia Markets &amp; Taiwan Equity Analysis</h2>
+    </div>
+
+    <div class="sub-header">Asia Major Index Performance — As of March 13, 2026</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>Index</th><th>Last Close</th><th>Daily Chg</th><th>WoW</th><th>MoM</th><th>YTD</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Taiwan Weighted Index (TAIEX)</td><td>33,400.32</td><td class="dn">−0.54%</td><td class="dn">−0.59%</td><td class="dn">−0.61%</td><td class="up">+15.32%</td></tr>
+        <tr><td>Nikkei 225</td><td>53,819.61</td><td class="dn">−1.16%</td><td class="dn">−3.24%</td><td class="dn">−6.63%</td><td class="up">+6.91%</td></tr>
+        <tr><td>Hang Seng</td><td>25,465.60</td><td class="dn">−0.98%</td><td class="dn">−1.13%</td><td class="dn">−5.80%</td><td class="dn">−0.64%</td></tr>
+        <tr><td>KOSPI</td><td>5,487.24</td><td class="dn">−1.72%</td><td class="dn">−1.75%</td><td class="dn">−0.63%</td><td class="up">+30.21%</td></tr>
+        <tr><td>India SENSEX</td><td>74,563.92</td><td class="dn">−1.93%</td><td class="dn">−5.52%</td><td class="dn">−10.89%</td><td class="dn">−12.50%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="sub-header" style="margin-top:24px">Taiwan Three-Institutional Investors Net Buy/Sell — NTD Billions</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>Institution</th><th>Daily</th><th>5-Day</th><th>20-Day</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Foreign Investors (FINI)</td><td class="dn">−580.17</td><td class="dn">−2,379.38</td><td class="dn">−3,879.49</td></tr>
+        <tr><td>Proprietary Dealers</td><td class="dn">−92.81</td><td class="dn">−698.09</td><td class="dn">−1,849.04</td></tr>
+        <tr><td>Investment Trusts (SITC)</td><td class="up">+0.13</td><td class="up">+296.04</td><td class="up">+1,017.14</td></tr>
+        <tr class="total-row"><td>Net Total</td><td class="dn">−672.85</td><td class="dn">−2,781.43</td><td class="dn">−4,711.39</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Analyst Insight: Taiwan's Relative Resilience and AI Supply Chain Divergence</div>
+      <div class="insight-point">
+        <div class="insight-point-title">Causal Chain and Relative Outperformance</div>
+        <p>FINI sold NT$2,379bn over 5 days (NT$3,879bn over 20 days) as global capital allocates away from energy-import dependent economies. Yet TAIEX declined only −0.59% this week, significantly outperforming Nikkei (−3.24%) and India (−5.52%). The anchor: Taiwan's semiconductor and AI supply chain offers a structural demand narrative that transcends the geopolitical-oil macro. TSMC ADR gained +0.48% on Friday even as the broader market fell — a clear divergence signal that AI-related hardware demand is being repriced as independent from energy macro noise.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Focus Sector Scan — Five Industries to Watch</div>
+        <p><strong>1. AI Server Thermal & Power:</strong> Chenbro/Auras (3017) confirmed full liquid-cooling architecture upgrade for Vera Rubin; AWS Trainium3 ASIC liquid cooling ramping in 2H26. Delta Electronics (2308) AI server PSU revenue to exceed 20% of total by year-end; 800VDC timelines closely watched at GTC. <strong>2. High-End PCB & CCL:</strong> Tripod (2383) Jan–Feb revenue +50.2% YoY; 2Q26 price increases >10% across product lines. Kinwong (2368) tracking record quarterly revenue. Tailyn (6274) ASIC customer early inventory build now normalizing. <strong>3. Networking & High-Speed Interconnect:</strong> Accton (2345) benefiting from AWS Trainium3 cabinet-level Switch Tray architecture; FY26E EPS NTD 66.46 vs. consensus NTD 58.9. Photon Dynamics (3163) CPO Shuffle Box production target 2H26. <strong>4. Power Management & IC:</strong> Silergy (6415) automotive mix rising to 20% of revenue in 2026, Gen-4 expanding margins; FY26E EPS NTD 9.00 new post-FY22 high. KYEC (2449) TSMC wafer testing outsourcing growing; 1Q26 guidance upgraded to low-single-digit sequential growth. <strong>5. Defensive Financial & Power Infrastructure:</strong> CTBC Financial (2891) FY25 profit NTD 80.6bn (+11.9% YoY); dividend yield 4.7%. Hua Cheng (1519) AIDC order backlog exceeds NTD 15bn; Guanyin plant commissioning in 2026 adds 15–20% capacity.</p>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §8 FX -->
+  <section class="section" id="fx">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Foreign Exchange Markets</h2>
+    </div>
+
+    <div class="sub-header">Major Currency Pairs — As of March 13, 2026</div>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr><th>Currency Pair</th><th>Last Rate</th><th>Daily Chg</th><th>WoW</th><th>MoM</th><th>YTD</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>US Dollar Index (DXY)</td><td>100.50</td><td class="up">+0.76%</td><td class="up">+1.52%</td><td class="up">+3.68%</td><td class="up">+2.25%</td></tr>
+        <tr><td>USD / TWD</td><td>32.0790</td><td>+0.0000</td><td class="up">+0.1731</td><td class="up">+0.6621</td><td class="up">+0.8354</td></tr>
+        <tr><td>EUR / USD</td><td>1.1400</td><td class="dn">−1.04%</td><td class="dn">−1.59%</td><td class="dn">−3.81%</td><td class="dn">−2.76%</td></tr>
+        <tr><td>USD / JPY</td><td>159.72</td><td class="up">+0.00%</td><td class="up">+1.39%</td><td class="up">+4.51%</td><td class="up">+2.11%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="insight-box">
+      <div class="insight-title">Analyst Insight: DXY Breaks 100 — The "Dual Support" Dollar and Yen Vulnerability</div>
+      <div class="insight-point">
+        <div class="insight-point-title">Causal Chain</div>
+        <p>Oil above $100 firmly entrenches inflation re-acceleration expectations → markets eliminate all 2026 Fed easing probability → US real yield differential widens vs. global peers → DXY breaks through the psychologically significant 100 level (closing 100.50). This is one of the three "anti-complacency fade signals" that BofA identifies (alongside oil >$100 and 30Y yield >5.00%). USD is simultaneously benefiting from (1) rate differential advantage and (2) safe-haven demand — the rare "dual support" configuration that historically sustains dollar strength for multiple months.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Yen: The Most Vulnerable G10 Currency</div>
+        <p>USD/JPY reached 159.68 intraday — an 18-month low for the yen. Japan as a high-energy-import economy faces the most direct structural headwind: a trade deficit expanding in real time as energy import costs surge in dollar terms. The Bank of Japan's capacity to raise rates (which would support JPY) is constrained precisely because rising energy costs represent an external cost-push inflation that rate hikes cannot address without crushing domestic demand. This creates a "currency trap" — JPY weakens, which amplifies import inflation, which further pressures the BoJ policy framework.</p>
+      </div>
+      <div class="insight-point">
+        <div class="insight-point-title">Forward-Looking Observation</div>
+        <p>DXY sustaining above 100 would be a significant constraint on global liquidity — historically, dollar strength at these levels tightens financial conditions for EM borrowers and increases the local-currency cost of dollar-denominated commodity imports. Taiwan dollar (32.08 vs. USD) has been relatively stable given TSMC ADR demand providing a natural hedge for FINI capital. Key trigger: a hawkish FOMC statement next Thursday would likely push DXY toward 101.5–102, while a balanced Fed statement could allow a 0.5–1.0% DXY pullback and partial yen recovery.</p>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §9 INDUSTRY OUTLOOK -->
+  <section class="section" id="outlook">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Industry Outlook — US Equities (Selected)</h2>
+    </div>
+
+    <!-- MRVL -->
+    <div class="industry-card">
+      <div class="company-header">
+        <div>
+          <span class="company-name">Marvell Technology</span>
+          <span class="company-ticker">MRVL · NASDAQ</span>
+        </div>
+        <span class="outlook-badge outlook-pos">▲ Positive Outlook</span>
+      </div>
+      <table class="company-table">
+        <tr><td>Earnings</td><td>FY4Q26 results in line with consensus. Data center revenue mix rose from 73% to 74%. AI ASIC full-year FY26 revenue reached $1.5bn, meeting targets.</td></tr>
+        <tr><td>Guidance</td><td>FY1Q27 revenue guidance midpoint of $2.4bn and EPS of $0.79 both beat consensus ($2.27bn / $0.75). Data center guided +10% QoQ on optical transceiver demand. Optical business FY27 growth rate upgraded from 30% to 50%.</td></tr>
+        <tr><td>Analyst View</td><td><a href="https://www.tradingview.com/symbols/NASDAQ-MRVL/" target="_blank">Causal Chain: Management upgraded FY28 data center YoY growth from 40% to 50%, driven by AI ASIC (Microsoft/XPU, at minimum 2× growth) and Optical (+20%). Under the FY27 $11bn revenue assumption, FY28 could approach $15bn. ASIC design competition risk exists (per MRVL's 3661.TW dynamics), but near-term order visibility supports a positive view. ↗</a></td></tr>
+      </table>
+    </div>
+
+    <!-- ORCL -->
+    <div class="industry-card">
+      <div class="company-header">
+        <div>
+          <span class="company-name">Oracle Corporation</span>
+          <span class="company-ticker">ORCL · NYSE</span>
+        </div>
+        <span class="outlook-badge outlook-pos">▲ Positive Outlook</span>
+      </div>
+      <table class="company-table">
+        <tr><td>Earnings Beat</td><td>FY3Q26 (ending Feb 28): Revenue $17.2bn (+21.7% YoY), ahead of consensus. Non-GAAP EPS $1.79 vs. $1.70 est. Infrastructure revenue +84% YoY. Remaining Performance Obligations (RPO) +$29bn to $553bn (+325% YoY).</td></tr>
+        <tr><td>Raised Guidance</td><td>FY4Q26 cloud revenue +46–50% YoY. FY27 revenue raised to $90bn (from $89bn). $50bn capex plan reiterated; 400 MW data center capacity delivered in Q3, targeting 10 GW over 3 years.</td></tr>
+        <tr><td>Analyst View</td><td><a href="https://www.tradingview.com/symbols/NYSE-ORCL/" target="_blank">Causal Chain: Record RPO backlog from large AI contracts → customer prepayments fund capex with limited additional financing need → valuation near 5-year trough on P/E basis with capex authorization capped for near term. Deutsche Bank and Jefferies both maintain Buy. Key risk: $500bn capex commitment must translate to revenue; conversion tracking is critical. ↗</a></td></tr>
+      </table>
+    </div>
+
+    <!-- CEG -->
+    <div class="industry-card">
+      <div class="company-header">
+        <div>
+          <span class="company-name">Constellation Energy</span>
+          <span class="company-ticker">CEG · NASDAQ</span>
+        </div>
+        <span class="outlook-badge outlook-pos">▲ Positive Outlook</span>
+      </div>
+      <table class="company-table">
+        <tr><td>Policy Catalyst</td><td>US DOE this week announced an initiative to increase power output from existing nuclear infrastructure — a direct positive for CEG as America's largest nuclear power operator. Stock gained against a broadly negative tape.</td></tr>
+        <tr><td>AI Power Positioning</td><td>20-year Power Purchase Agreements with Microsoft and Meta provide two decades of cash flow visibility. Post-Calpine merger, CEG offers dispatchable gas and geothermal assets to satisfy tech sector 24/7 carbon-free power requirements.</td></tr>
+        <tr><td>Analyst View</td><td><a href="https://www.tradingview.com/symbols/NASDAQ-CEG/" target="_blank">Causal Chain: Oil surge raises fossil fuel generation costs → nuclear gains comparative advantage on both cost and carbon dimensions → policy endorsement of nuclear life-extension reduces regulatory risk → long-term PPA structure locks in earnings predictability. In the current environment, CEG uniquely combines growth (AI power demand) and defense (regulatory-backed nuclear fleet). ↗</a></td></tr>
+      </table>
+    </div>
+
+    <!-- MS -->
+    <div class="industry-card">
+      <div class="company-header">
+        <div>
+          <span class="company-name">Morgan Stanley</span>
+          <span class="company-ticker">MS · NYSE</span>
+        </div>
+        <span class="outlook-badge outlook-neg">▼ Negative Outlook</span>
+      </div>
+      <table class="company-table">
+        <tr><td>Private Credit Stress</td><td>North Haven Private Income Fund faced redemption requests exceeding 11% of NAV; management restricted withdrawals to 5% quarterly cap. Stock fell 4.1% on Thursday — among the worst performers in S&P 500 Financials.</td></tr>
+        <tr><td>Systemic Context</td><td>JPMorgan quietly marked down portions of its private loan book and restricted lending to certain credit funds. Deutsche Bank disclosed €26bn in private credit exposure. KBW Bank Index (BKX) broke below 150. XLF sector YTD −10.74%.</td></tr>
+        <tr><td>Analyst View</td><td><a href="https://www.tradingview.com/symbols/NYSE-MS/" target="_blank">Causal Chain: High oil compresses corporate margins → private credit portfolio borrower repayment capacity weakens → redemption pressure forces fund gates → market confidence in the $1.7tn private credit complex erodes. Historical precedent: private credit gates in 2007–08 preceded broader credit market seizure by 3–6 months. Until oil retreats and the Fed opens a credible easing path, the Financials de-rating may have further to run. ↘</a></td></tr>
+      </table>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §10 WEEK AHEAD OUTLOOK -->
+  <section class="section" id="forward">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Week Ahead Outlook</h2>
+    </div>
+
+    <div class="callout dark-accent">
+      <div class="callout-title">Macro Regime Note</div>
+      <div class="callout-body">The market enters the week of March 16–20 in a fragile configuration: stagflation pricing dominant, private credit stress not yet fully reflected in public markets, and three potentially market-moving events (Fed, GTC, Micron) arriving in sequence. Volatility is unlikely to compress meaningfully before Thursday.</div>
+    </div>
+
+    <div class="two-col" style="margin-top:22px">
+      <div>
+        <div class="sub-header">Primary Catalysts</div>
+        <div class="daily-entry">
+          <div class="day-tag">EVENT 1</div>
+          <div class="day-theme">FOMC Rate Decision — Thursday, March 19</div>
+          <div class="day-body">A hold is universally expected. The critical variable is Chair Powell's language at the press conference. If Powell explicitly acknowledges stagflation risk or signals additional rate cut delays, equities will face renewed selling pressure. A balanced, data-dependent tone could provide short-term relief. The updated Summary of Economic Projections (SEP) will reveal whether the Fed's median "dot" has shifted to fewer 2026 cuts.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">EVENT 2</div>
+          <div class="day-theme">Nvidia GTC Conference — March 16–19</div>
+          <div class="day-body">The "Spring Festival of AI" — Huang Jen-Hsun keynote on March 17. Market watching: (1) Feynman platform architecture reveal; (2) NemoClaw AI agent open-source platform launch; (3) CPO optical interconnect updates; (4) GB300 → Vera Rubin upgrade timeline clarity. GTC has historically produced 80% win rate with ~6% average gain. Upside surprise could re-ignite semiconductor and Taiwan supply chain names.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">EVENT 3</div>
+          <div class="day-theme">Micron Technology Earnings — Wednesday After-Close</div>
+          <div class="day-body">FY2026 Q2 consensus: Revenue $19.1bn (+137% YoY), EPS $8.41 (+496% YoY). Market wants confirmation of the AI-driven memory supercycle durability, HBM progress, and capacity expansion plans. Strong results would positively catalyze Taiwan's memory-adjacent supply chain (KYEC, Winbond, Chenbro).</div>
+        </div>
+      </div>
+      <div>
+        <div class="sub-header">Geopolitical Monitor</div>
+        <div class="daily-entry">
+          <div class="day-tag">WATCH 1</div>
+          <div class="day-theme">Trump's Promised "Severe Iran Strikes" — Impact Assessment</div>
+          <div class="day-body">If strikes escalate conflict → Brent $110–120 range, full stagflation pricing. If strikes catalyze ceasefire negotiations → geopolitical risk premium collapses, energy sector -10%+, growth assets rally sharply. Binary outcome with high asset volatility implications either way.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">WATCH 2</div>
+          <div class="day-theme">Private Credit Contagion Monitoring</div>
+          <div class="day-body">Key threshold: if 3+ major alternative asset managers announce redemption gates simultaneously, that constitutes a systemic credit event signal. Monitor: Blackstone, Apollo, KKR, Ares. Early indicator: BDC (Business Development Company) NAV discounts widening in secondary market.</div>
+        </div>
+        <div class="daily-entry">
+          <div class="day-tag">WATCH 3</div>
+          <div class="day-theme">Trump-Takaichi Summit (March 19) — Japan-US Trade Deals</div>
+          <div class="day-body">Per Goldman Sachs Japan Weekly Kickstart (Feb 22), the March 19 Trump-Takaichi summit is expected to produce incremental US Re-industrialization partnership announcements. Japanese defense, shipbuilding, and energy infrastructure names (MHI, IHI, JFE Holdings, Mitsui O.S.K.) could benefit from any new communique details. The equal-weighted "White House Fact Sheet" screen outperformed TOPIX going into the October summit by ~30%.</div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+  <!-- §11 CALENDAR -->
+  <section class="section" id="calendar">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">Weekly Calendar — March 16–20, 2026</h2>
+    </div>
+
+    <div class="alert-banner">
+      <span class="alert-label">Key Theme</span>
+      <span class="alert-text"><strong>Fed Decision + AI Super-Week:</strong> Nvidia GTC, FOMC, and Micron earnings arrive in sequence. Expect high volatility across semis, rates, and energy simultaneously.</span>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <div class="sub-header">Economic Events</div>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody>
+            <tr class="calendar-row"><td class="cal-day">MON 3/16</td><td class="cal-content">NY Fed Manufacturing Index (Mar); Industrial Production (Feb); NAHB Housing Market Index (Mar)</td></tr>
+            <tr class="calendar-row"><td class="cal-day">TUE 3/17</td><td class="cal-content">Conference Board Leading Indicators (Feb); Existing Home Sales Contract Index (Feb)</td></tr>
+            <tr class="calendar-row"><td class="cal-day">WED 3/18</td><td class="cal-content"><strong>PPI (Feb, MoM & YoY);</strong> Factory Orders (Jan, MoM); API &amp; EIA Crude Inventories (w/e 3/13); EIA Strategic Petroleum Reserve Drawdown</td></tr>
+            <tr class="calendar-row"><td class="cal-day">THU 3/19 ★</td><td class="cal-content"><strong>FOMC Rate Decision + Updated SEP (dot plot); Fed Chair Powell Press Conference;</strong> Initial Jobless Claims (w/e 3/18); Philadelphia Fed Manufacturing (Mar); New Home Sales (Jan); EIA Natural Gas Storage</td></tr>
+            <tr class="calendar-row"><td class="cal-day">FRI 3/20</td><td class="cal-content">Market digestion of FOMC. Monitor energy market reaction to any diplomatic developments on Hormuz.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="sub-header">Key Events &amp; Earnings</div>
+        <table style="width:100%;border-collapse:collapse">
+          <tbody>
+            <tr class="calendar-row"><td class="cal-day">MON 3/16 ★</td><td class="cal-content"><strong>Nvidia GTC Conference opens (16–19).</strong> Pre-mkt: Shell, Dollar Tree, Nio; After-close: Semtech</td></tr>
+            <tr class="calendar-row"><td class="cal-day">TUE 3/17</td><td class="cal-content">AMD CEO Su meeting Samsung executives in Korea. Pre-mkt: TME, GDS, Atour; After-close: <strong>Lululemon (LULU),</strong> Oklo</td></tr>
+            <tr class="calendar-row"><td class="cal-day">WED 3/18 ★</td><td class="cal-content">Pre-mkt: Weibo, BOSS Zhipin, Macy's; <strong>After-close: Micron Technology (MU) — Q2 FY26 Earnings</strong></td></tr>
+            <tr class="calendar-row"><td class="cal-day">THU 3/19 ★</td><td class="cal-content"><strong>Trump–Takaichi Summit (Japan–US trade partnerships expected).</strong> Pre-mkt: Intuitive Machines, Tiger Brokers, Accenture; After-close: FedEx, Planet Labs</td></tr>
+            <tr class="calendar-row"><td class="cal-day">FRI 3/20</td><td class="cal-content">Pre-mkt: XPeng. GTC Conference closes — market reaction assessment.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="font-size:10px;color:var(--label);text-align:right;margin-top:8px">© 2026 TCB Insight</p>
+  </section>
+
+</div><!-- /body-wrap -->
+
+<!-- FOOTER -->
+<div class="report-footer">
+  <span>© 2026 TCB Insight</span>
+  <span>For TCB Internal Use Only.</span>
+</div>
+
+<script>
+  function downloadReport() {
+    const html = document.documentElement.outerHTML;
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '20260313_Financial_Weekly_Report_EN.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>
